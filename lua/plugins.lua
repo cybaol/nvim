@@ -28,23 +28,18 @@ require('lazy').setup({
         local hub = require('mcphub').get_hub_instance()
         return hub and hub:get_active_servers_prompt() or ''
       end or nil,
-      custom_tools = mcphub_enabled and function()
-        return {
+      custom_tools = function()
+        return vim.list_extend({}, mcphub_enabled and {
           require('mcphub.extensions.avante').mcp_tool(),
-        }
-      end or nil,
+        } or {})
+      end,
       instructions_file = 'AGENTS.md',
       provider = 'deepseek',
       providers = {
-        deepseek = {
-          api_key_name = 'AVANTE_DEEPSEEK_API_KEY',
-          endpoint = 'https://api.deepseek.com',
-          model = 'deepseek-flash',
-          extra_request_body = {
-            thinking = { type = 'enabled' },
-            reasoning_effort = 'high',
-          },
-        },
+        -- Add custom provider here.
+      },
+      behaviour = {
+        auto_add_current_file = false,
       },
       disabled_tools = vim.list_extend({ 'dispatch_agent', 'run_python' }, mcphub_enabled and {
         'list_files',
@@ -65,7 +60,6 @@ require('lazy').setup({
       selector = { provider = 'snacks' },
     },
     dependencies = {
-      'nvim-lua/plenary.nvim',
       'MunifTanjim/nui.nvim',
       { 'ColinKennedy/mega.cmdparse', dependencies = { 'ColinKennedy/mega.logging' } },
       'nvim-telescope/telescope.nvim',
@@ -89,7 +83,17 @@ require('lazy').setup({
         'MeanderingProgrammer/render-markdown.nvim',
         opts = {
           file_types = { 'markdown', 'Avante' },
+          latex = {
+            converter = 'termtex',
+            position = 'replace',
+          },
         },
+        config = function(_, opts)
+          require('render-markdown').setup(opts)
+          vim.api.nvim_set_hl(0, 'RenderMarkdownMath', {
+            fg = '#89b4fa',
+          })
+        end,
         ft = { 'markdown', 'Avante' },
       },
       {
