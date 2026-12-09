@@ -20,7 +20,7 @@ local mcphub_enabled = false
 require('lazy').setup({
   {
     'avante-corp/avante.nvim',
-    build = 'bash build.sh',
+    build = 'make',
     event = 'VeryLazy',
     version = false,
     opts = {
@@ -56,15 +56,14 @@ require('lazy').setup({
       windows = {
         input = { height = math.floor(vim.o.lines * 0.30) },
       },
-      input = { provider = 'snacks' },
-      selector = { provider = 'snacks' },
+      input = { provider = 'native' },
+      selector = { provider = 'telescope' },
     },
     dependencies = {
       'MunifTanjim/nui.nvim',
       { 'ColinKennedy/mega.cmdparse', dependencies = { 'ColinKennedy/mega.logging' } },
       'nvim-telescope/telescope.nvim',
       'nvim-tree/nvim-web-devicons',
-      { 'folke/snacks.nvim', opts = {} },
       {
         'hrsh7th/nvim-cmp',
         config = function()
