@@ -135,7 +135,11 @@ require('lazy').setup({
 
   { 'nvim-lualine/lualine.nvim', dependencies = { 'nvim-tree/nvim-web-devicons', lazy = true } },
 
-  { 'iamcco/markdown-preview.nvim', ft = 'markdown', build = 'cd app && yarn install' },
+  {
+    'sammaji/markdown-preview.nvim',
+    build = 'cargo build --release',
+    ft = { 'markdown' },
+  },
 
   { 'windwp/nvim-autopairs', event = 'InsertEnter' },
 
